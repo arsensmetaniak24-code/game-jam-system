@@ -2,21 +2,27 @@
 left to right direction
 skinparam packageStyle rectangle
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor "Organizer" as R1
+actor "Participant" as R2
 
-rectangle "Name of Your System" {
-  usecase "Do Something" as UC1
-  usecase "Do Something Else" as UC2
-  usecase "Do a Third Thing" as UC3
-  usecase "Do a Fourth Thing" as UC4
+rectangle "Game Jam System" {
+  usecase "Review Entry" as UC1
+  usecase "Publish Game Jam" as UC2
+  usecase "Publish Results" as UC3
+  usecase "Join Game Jam" as UC4
+  usecase "Submit Entry" as UC5
+  usecase "Withdraw Entry" as UC6
+  usecase "Rate Entry" as UC7
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "itch.io" as Ext <<system>>
 
 R1 -- UC1
 R1 -- UC2
-R2 -- UC3
+R1 -- UC3
 R2 -- UC4
-UC2 -- Ext
+R2 -- UC5
+R2 -- UC6
+R2 -- UC7
+UC5 -- Ext
 @enduml

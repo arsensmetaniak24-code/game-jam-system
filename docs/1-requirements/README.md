@@ -12,7 +12,7 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 | **Participant** | primary, a person | Take part in a Game Jam: submit the Entry of their Team and rate the Entries of other Teams |
 | **itch.io** | supporting, an external system | The system uses it to check that the videogame of an Entry exists and is publicly accessible |
 
-## Use case specification: UC2 Submit Entry
+## Use case specification: UC5 Submit Entry
 
 | Field | Content |
 |---|---|
