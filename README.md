@@ -1,15 +1,14 @@
 # Name of Your System
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Small ssytem for publishing and conducting game jams: competitions for indie game developers who would like to have some fun creating videogames in tight deadlines and constraints. Organizers create Game Jams, Developers join them, submit their projects and rate each other's games. Managing game jams manually can be hard due to big amount of developers who will send their projects in originizer's private chats. With the system the whole workflow is centralized in just one screen. 
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | _Arsen Smetaniak, ІПЗ-33_ |
+| **Roles** | _Organizer, Participant_ |
+| **Main use case** | _Submit Entry_ |
+| **Entity with a life cycle** | _Entry_ |
+| **External system** | _itch.io_ |
 
 ## Labs
 
@@ -30,7 +29,11 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | _An Entry cannot be submitted or updated after deadline_ |
+| BR-2 | _Participants cannot vote or rate their own entry_ |
+| BR-3 | _Every team has strictly one captainn_ |
+| BR-4 | _Entry can be submitted or updated by team's captain_ |
+| BR-5 | _A team can enter the Game Jan with strictly one Entry_ |
+| BR-6 | _Only participants vote for Entries. Orginizers cannot vote for any Entry_ |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
