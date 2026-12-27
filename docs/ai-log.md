@@ -13,4 +13,13 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | The Deadline removed from the precondition, because steps 2 and 4 check it; an ending for extension 5a; new extensions 2b (the Team already has an Entry) and 5b (the videogame does not exist); one name for one thing (Game Jam, Participant, rate); more exact BR-2, BR-4 and BR-5; new BR-7 and BR-8; a second problem in the description. In the diagram: the missing use case Review Entry added; Create Jam and Publish Jam merged into Publish Game Jam; the names Organizer and Game Jam made the same as in the text; the number of Submit Entry (UC5) made the same in the diagram and in the specification. |
 | **What I rejected, and why** | While discussing the rules, Claude suggested that any member of a Team may submit the Entry. I decided that only the Captain may: one responsible person, and no conflicts between members who submit at the same time. Claude also suggested the name JamHub; I chose Game Jam System, because it says directly what the system is. |
 
+## Lab 2 — 27.12.2026
+
+| | |
+|---|---|
+| **Tool** | Claude (Claude Code in VS Code) |
+| **What I asked** | Before the draft: to explain mermaid syntaxis, how to find classes, read multiplicities and turn a class diagram into an ERD. Claude gave a Mermaid skeleton with `GameJam` filled in, and later an ERD example with `organizers` and `game_jams`. I wrote the other attributes, associations, tables and the mapping table myself, and asked for a review of the class diagram and then of the ERD. |
+| **What I accepted** | In the class diagram: a Participant can be in many Teams and lead any number of them (my first version said exactly one); the attribute `needsManualCheck`. In the ERD: the lines "participates in" and "rates" now have the same names as in the class diagram; a Participant rates an Entry at most once. |
+| **What I rejected, and why** | Nothing in this lab. Each finding could be checked against the use case specification, the business rules or a sentence under the class diagram, and I agreed with all of them. |
+
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->

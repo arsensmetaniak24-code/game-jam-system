@@ -37,5 +37,8 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 | BR-6 | _Only Participants rate Entries. Organizers cannot rate any Entry_ |
 | BR-7 | _A Team has at least one member and no more members than the maximum team size of the Game Jam_ |
 | BR-8 | _A Participant is a member of at most one Team in a Game Jam_ |
+| BR-9 | _The Captain of a Team is a member of this Team_ |
+| BR-10 | _A Participant rates an Entry at most once_ |
+| BR-11 | _The score of a Rating is a whole number from 1 to 5_ |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->

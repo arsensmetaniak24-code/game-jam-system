@@ -59,12 +59,12 @@ classDiagram
 
 How to read it:
 
-- Organizer publishes any number of Game Jams; a Game Jam has exactly one orginizer.
+- Organizer publishes any number of Game Jams; a Game Jam has exactly one Organizer.
 - Team can participate in exactly one Game Jam; Game Jam can include any number of Teams.
-- Team includes at least one Participant; Participant belong to any number of Teams.
+- Team includes at least one Participant; Participant belongs to any number of Teams.
 - Participant can lead any number of Teams; a Team has exactly one captain.
 - Team can have at most one Entry; Entry belongs to exactly one Team
-- Participant gives any number of Ratings; Rating belong to exactly one Participant;
+- Participant gives any number of Ratings; Rating belongs to exactly one Participant.
 - Entry has any number of Ratings; Rating belongs to exactly one Entry
 
 A rule that the diagram cannot show: _Two teams in the same Game Jam cannot contain the same participant._
@@ -74,13 +74,13 @@ A rule that the diagram cannot show: _Two teams in the same Game Jam cannot cont
 ```mermaid
 erDiagram
     organizers ||--o{ game_jams : publishes
-    game_jams ||--o{ teams : "has participating"
+    teams }o--|| game_jams : "participates in"
     participants ||--o{ teams : leads
     teams ||--|{ team_members : includes
     participants ||--o{ team_members : "belongs to"
     teams ||--o| entries : submits
     participants ||--o{ ratings : gives
-    entries ||--o{ ratings : receives
+    ratings }o--|| entries : rates
 
     organizers {
         integer id PK
@@ -150,5 +150,6 @@ erDiagram
 
 **A rule the ERD cannot express — and where it will be enforced:**
 
-- _Two teams in the same Game Jam cannot contain the same participant._ Enforced in Service layer code.
-- _A Captain of a team must be included as member of this team._ Enforced in Service layer code.
+- _Two teams in the same Game Jam cannot contain the same participant._ Enforced in the API code.
+- _A Captain of a team must be included as member of this team._ Enforced in the API code.
+- _A Participant rates an Entry at most once._ Enforced in the database by a unique constraint on (`participant_id`, `entry_id`) in `ratings`.
