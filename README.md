@@ -1,13 +1,13 @@
-# Name of Your System
+# Game Jam System
 
-Small ssytem for publishing and conducting game jams: competitions for indie game developers who would like to have some fun creating videogames in tight deadlines and constraints. Organizers create Game Jams, Developers join them, submit their projects and rate each other's games. Managing game jams manually can be hard due to big amount of developers who will send their projects in originizer's private chats. With the system the whole workflow is centralized in just one screen. 
+Small system for publishing and conducting game jams: competitions for indie game developers who would like to have some fun creating videogames in tight deadlines and constraints. Organizers create Game Jams; Participants join them in Teams, submit their Entries and rate the Entries of other Teams. Today a small game jam is managed manually: Participants send their videogames to the Organizer's private chats, where some of them get lost. Nobody can say for sure which videogames were sent after the deadline, and nothing stops people from rating their own videogame.
 
 | | |
 |---|---|
 | **Author** | _Arsen Smetaniak, ІПЗ-33_ |
 | **Roles** | _Organizer, Participant_ |
 | **Main use case** | _Submit Entry_ |
-| **Entity with a life cycle** | _Entry_ |
+| **Entity with a life cycle** | _Entry: Submitted → Accepted → Ranked; or Rejected, Withdrawn_ |
 | **External system** | _itch.io_ |
 
 ## Labs
@@ -29,11 +29,13 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _An Entry cannot be submitted or updated after deadline_ |
-| BR-2 | _Participants cannot vote or rate their own entry_ |
-| BR-3 | _Every team has strictly one captainn_ |
-| BR-4 | _Entry can be submitted or updated by team's captain_ |
-| BR-5 | _A team can enter the Game Jan with strictly one Entry_ |
-| BR-6 | _Only participants vote for Entries. Orginizers cannot vote for any Entry_ |
+| BR-1 | _An Entry cannot be submitted or updated after the Deadline of the Game Jam_ |
+| BR-2 | _A Participant cannot rate the Entry of their own Team_ |
+| BR-3 | _Every Team has exactly one Captain_ |
+| BR-4 | _An Entry can be submitted or updated only by the Captain of the Team_ |
+| BR-5 | _A Team has at most one Entry in a Game Jam_ |
+| BR-6 | _Only Participants rate Entries. Organizers cannot rate any Entry_ |
+| BR-7 | _A Team has at least one member and no more members than the maximum team size of the Game Jam_ |
+| BR-8 | _A Participant is a member of at most one Team in a Game Jam_ |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
