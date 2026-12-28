@@ -33,19 +33,25 @@ How it follows the use case:
 | steps _TODO_ | _TODO: which messages_ |
 | extension _TODO_ | _TODO: which branch of `alt`_ |
 
-## State machine: SecondClass
-
-<!-- Replace SecondClass with the name of YOUR entity with a life cycle. -->
+## State machine: Entry
 
 ```mermaid
 stateDiagram-v2
     direction LR
-    [*] --> StateOne : create
-    StateOne --> StateTwo : eventOne [guard] / effect
-    StateOne --> StateFour : eventTwo
-    StateTwo --> StateThree : eventThree
-    StateThree --> [*]
-    StateFour --> [*]
+    [*] --> Submitted : submit [before deadline]
+    Submitted --> Accepted : accept [videogame is validated]
+    Accepted --> Submitted : update [before deadline]
+    Submitted --> Submitted : update [before deadline]
+    Submitted --> Rejected : reject
+    Rejected --> Submitted : update [before deadline]
+    Accepted --> Ranked : publishResults [after deadline and all Entries of Jam are reviewed]
+    Submitted --> Withdrawn : withdraw [before deadline]
+    Accepted --> Withdrawn : withdraw [before deadline]
+    Rejected --> Withdrawn : withdraw [before deadline]
+    Ranked --> [*]
+    Withdrawn --> [*]
+    Rejected --> [*]
+
 ```
 
 The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
@@ -56,18 +62,19 @@ Every state meets every event. A cell says what happens: **→ State** (a transi
 error, nothing changes), **ignore** (nothing changes, no error) or **n/a** (the event cannot occur in this state).
 No cell stays empty.
 
-| State \ Event | eventOne | eventTwo | eventThree |
-|---|---|---|---|
-| **StateOne** | → StateTwo, if the guard holds; else reject | → StateFour | _TODO_ |
-| **StateTwo** | _TODO_ | _TODO_ | → StateThree |
-| **StateThree** | _TODO_ | _TODO_ | _TODO_ |
-| **StateFour** | _TODO_ | _TODO_ | _TODO_ |
+| State \ Event | update | accept | reject | publishResults | withdraw |
+|---|---|---|---|---|---|
+| **Submitted** | → **Submitted**, if before deadline; else _reject_ | → **Accepted**, if videogame is validated; else _reject_ | → **Rejected** | _reject_ | → **Withdrawn**, if before deadline; else _reject_ |
+| **Accepted** | → **Submitted**, if before deadline; else _reject_ | _reject_ | _reject_ | → **Ranked**, if all Entries are reviewed and after deadline; else _reject_ | → **Withdrawn**, if before deadline; else _reject_ |
+| **Rejected** | → Submitted, if before deadline; else reject | _reject_ | _reject_ | _ignore_ | → **Withdrawn**, if before deadline; else _reject_ |
+| **Ranked** | _reject_ | _reject_ | _reject_ | _reject_ | _reject_ |
+| **Withdrawn** | _reject_ | _reject_ | _reject_ | _reject_ | _reject_ |
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | _TODO: State × event_ | _TODO: what you had not thought about_ | _TODO: what you decided, and what you changed in the diagram_ |
+| **F1** | Rejected × accept | What if the orginizer changed his mind and decided to accept the Entry after rejecting it? | Orginizer's decicion is final and the Entry can be accepted only if the Team updates their Entry. |
 
 ## Tests that follow from the model (optional now — you automate at least one in Lab 5)
 
