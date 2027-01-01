@@ -22,4 +22,13 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | In the class diagram: a Participant can be in many Teams and lead any number of them (my first version said exactly one); the attribute `needsManualCheck`. In the ERD: the lines "participates in" and "rates" now have the same names as in the class diagram; a Participant rates an Entry at most once. |
 | **What I rejected, and why** | Nothing in this lab. Each finding could be checked against the use case specification, the business rules or a sentence under the class diagram, and I agreed with all of them. |
 
+## Lab 3 — 01.01.2027
+
+| | |
+|---|---|
+| **Tool** | Claude (Claude Code in VS Code) |
+| **What I asked** | Before the drafts: to explain the syntax and the idea of a state machine, a state-event table and a sequence diagram. Claude asked questions about the life cycle of an Entry, and I made the decisions. I wrote the state machine and filled in the table myself. For the sequence diagram Claude gave an example from another domain and an outline of the messages and branches; I wrote the diagram and its table, and Claude reviewed them several times. At the end Claude applied some of the fixes and filled in this entry. |
+| **What I accepted** | In the state machine: the guards about the Deadline on `update` and `withdraw`, which I had forgotten; the guard "videogame is validated" on `accept`; Withdrawn × publishResults is "ignore" (finding F2). In the sequence diagram: it starts when the form is already filled in, because my first version had `POST /entries` twice; the Entry is now saved in the Database before the answer 201. Extension 2c in Lab 1 and the business rules BR-12 to BR-16. |
+| **What I rejected, and why** | Claude suggested letting the Organizer change a decision (Accepted ↔ Rejected) until the results are published. I did not add it, to keep the life cycle simple: the decision is final, and before the Deadline the Team can update the Entry (finding F1). Claude also suggested removing the transition Rejected → Withdrawn; I kept it, so that a Team can withdraw its Entry from any state before the Deadline, except the final ones. |
+
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
