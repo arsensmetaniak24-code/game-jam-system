@@ -1,28 +1,44 @@
 # Lab 3 — Behavior
 
-## Sequence diagram: UC2 Do Something Else
-
-<!-- Replace the title with the number and the name of YOUR main use case — the one you specified in Lab 1. -->
+## Sequence diagram: UC5 Submit Entry
 
 ```mermaid
 sequenceDiagram
-    actor User as Role One
+    actor P as Participant
     participant Web as Web App
     participant API
     participant DB as Database
+    participant itch as itch.io
 
-    User->>Web: do something
-    Web->>API: POST /things
-    API->>DB: read what the rule needs
+    Note over P,Web: the form for the Entry details is open (steps 1–2)
+    P->>Web: submit the Entry details
+    Web->>API: POST /entries
+    API->>DB: read the Deadline and the Entry of the Team
     DB-->>API: rows
-    alt the rule says no
-        API-->>Web: 409 Conflict, with the reason
-        Web-->>User: shows the reason
-    else it is allowed
-        API->>DB: insert the thing
-        DB-->>API: saved
-        API-->>Web: 201 Created, with the thing
-        Web-->>User: shows the result
+    alt the deadline has passed (2a, 4b)
+        API-->>Web: 409 Conflict, deadline has passed
+        Web-->>P: informs the Participant that the submissions are closed
+    else the Entry of the Team is withdrawn (2c)
+        API-->>Web: 409 Conflict, Entry is withdrawn
+        Web-->>P: informs the Participant that the submissions are closed for the Team
+    else the submission is allowed
+        API->>itch: check the videogame
+        alt the videogame does not exist or is not public (5b)
+            itch-->>API: not found
+            API-->>Web: 422 Unprocessable Entity, the Videogame does not exist
+            Web-->>P: informs the Participant that the Videogame was not found on itch.io
+        else itch.io does not answer (5a)
+            API->>DB: insert or update the Entry (Submitted, needsManualCheck)
+            DB-->>API: saved
+            API-->>Web: 201 Created, with the Entry
+            Web-->>P: informs the Participant that the Entry is submitted
+        else the videogame exists
+            itch-->>API: found
+            API->>DB: insert or update the Entry (Submitted)
+            DB-->>API: saved
+            API-->>Web: 201 Created, with the Entry
+            Web-->>P: informs the Participant that the Entry is submitted
+        end
     end
 ```
 
@@ -30,8 +46,20 @@ How it follows the use case:
 
 | Use case | In the diagram |
 |---|---|
-| steps _TODO_ | _TODO: which messages_ |
-| extension _TODO_ | _TODO: which branch of `alt`_ |
+| steps 1-2: Participant opens the submission | _not drawn, see the note at the top_ |
+| extension 2a: The deadline has passed | `409 Conflict, deadline has passed`, `informs the Participant that the submissions are closed` |
+| extension 2b: The Team already has an Entry in this Game Jam, and it is not withdrawn | no branch of its own; `insert or update the Entry` |
+| extension 2c: The Entry of the Team in this Game Jam is withdrawn | `409 Conflict, Entry is withdrawn`, `informs the Participant that the submissions are closed for the Team` |
+| step 3: Participant provides the Entry details and submits the Entry | `submit the Entry details`, `POST /entries` |
+| extension 3a: Participant cancels the submission | _not drawn, extension takes place before data is sent_ |
+| step 4: System checks that the Entry details are complete, that the link leads to itch.io, and that the Deadline has not passed.| `read the Deadline and the Entry of the Team`, `rows` |
+| extension 4a: Some Entry details are missing, or the link does not lead to itch.io | _not drawn, omitted to simplify the diagram_ |
+| extension 4b: The deadline has passed | `409 Conflict, deadline has passed`, `informs the Participant that the submissions are closed` |
+| step 5: System checks through itch.io that the videogame from the Entry details exists and is publicly accessible | `check the videogame`, `found` |
+| extension 5a: itch.io does not answer. | `insert or update the Entry (Submitted, needsManualCheck)` |
+| extension 5b: itch.io answers that the videogame does not exist or is not publicly accessible | `not found`, `422 Unprocessable Entity, the Videogame does not exist`, `informs the Participant that the Videogame was not found on itch.io` |
+| step 6: System stores the Entry with the status "Submitted" and the submission time, and makes it available to the Organizer. | `insert or update the Entry (Submitted)`, `saved` |
+| step 7: System confirms the submission to the Participant. | `201 Created, with the Entry`, `informs the Participant that the Entry is submitted` |
 
 ## State machine: Entry
 
@@ -85,5 +113,5 @@ No cell stays empty.
 
 | Test | Events | Expected | Covers |
 |---|---|---|---|
-| TC1 | _TODO_ | _TODO_ | the main path |
-| TC2 | _TODO_ | _TODO_ | a "reject" cell |
+| TC1 | `submit`, `accept`, `publishResults` | the Entry is Ranked | the main path |
+| TC2 | `submit`, `withdraw`, `accept` | reject; the Entry stays Withdrawn | a "reject" cell |
