@@ -44,7 +44,7 @@ stateDiagram-v2
     Submitted --> Submitted : update [before deadline]
     Submitted --> Rejected : reject
     Rejected --> Submitted : update [before deadline]
-    Accepted --> Ranked : publishResults [after deadline and all Entries of Jam are reviewed]
+    Accepted --> Ranked : publishResults [after deadline and all Entries of the Game Jam are reviewed]
     Submitted --> Withdrawn : withdraw [before deadline]
     Accepted --> Withdrawn : withdraw [before deadline]
     Rejected --> Withdrawn : withdraw [before deadline]
@@ -56,6 +56,10 @@ stateDiagram-v2
 
 The states are the values of the enumeration in the [class diagram](../2-structure/README.md).
 
+- **videogame is validated**: itch.io confirmed the videogame, or the Organizer checked it manually, so `needsManualCheck` is not set.
+- **all Entries of the Game Jam are reviewed**: no Entry of this Game Jam is in the state Submitted.
+- **Rejected** can be the end of the life cycle: the Team may not update the Entry before the Deadline.
+
 ## State-event table
 
 Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an
@@ -66,15 +70,16 @@ No cell stays empty.
 |---|---|---|---|---|---|
 | **Submitted** | → **Submitted**, if before deadline; else _reject_ | → **Accepted**, if videogame is validated; else _reject_ | → **Rejected** | _reject_ | → **Withdrawn**, if before deadline; else _reject_ |
 | **Accepted** | → **Submitted**, if before deadline; else _reject_ | _reject_ | _reject_ | → **Ranked**, if all Entries are reviewed and after deadline; else _reject_ | → **Withdrawn**, if before deadline; else _reject_ |
-| **Rejected** | → Submitted, if before deadline; else reject | _reject_ | _reject_ | _ignore_ | → **Withdrawn**, if before deadline; else _reject_ |
+| **Rejected** | → **Submitted**, if before deadline; else _reject_ | _reject_ | _reject_ | _ignore_ | → **Withdrawn**, if before deadline; else _reject_ |
 | **Ranked** | _reject_ | _reject_ | _reject_ | _reject_ | _reject_ |
-| **Withdrawn** | _reject_ | _reject_ | _reject_ | _reject_ | _reject_ |
+| **Withdrawn** | _reject_ | _reject_ | _reject_ | _ignore_ | _reject_ |
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | Rejected × accept | What if the orginizer changed his mind and decided to accept the Entry after rejecting it? | Orginizer's decicion is final and the Entry can be accepted only if the Team updates their Entry. |
+| **F1** | Rejected × accept | What if the Organizer changed their mind and decided to accept the Entry after rejecting it? | Organizer's decision is final and the Entry can be accepted only if the Team updates their Entry. The diagram does not change. |
+| **F2** | Withdrawn × publishResults | The Organizer publishes the results of the whole Game Jam, not of one Entry. With "reject", one withdrawn Entry would block the results for everybody. | Ignore, the same as for Rejected: the results are published and the Entry does not change. The diagram does not change. |
 
 ## Tests that follow from the model (optional now — you automate at least one in Lab 5)
 

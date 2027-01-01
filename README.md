@@ -40,5 +40,10 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 | BR-9 | _The Captain of a Team is a member of this Team_ |
 | BR-10 | _A Participant rates an Entry at most once_ |
 | BR-11 | _The score of a Rating is a whole number from 1 to 5_ |
+| BR-12 | _Results of a Game Jam can be published only after its Deadline_ |
+| BR-13 | _Results of a Game Jam can be published only if it has no Entries with the status **Submitted**_ |
+| BR-14 | _Only **Accepted** Entries can be ranked_ |
+| BR-15 | _An Entry can be withdrawn only before the Deadline. A withdrawn Entry cannot be updated or submitted again_ |
+| BR-16 | _Only **Accepted** Entries can be rated, and only after the Deadline_ |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->

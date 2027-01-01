@@ -35,8 +35,10 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 - **2a.** The Deadline has already passed:
   System informs the Participant that submissions are closed. The use case ends.
-- **2b.** The Team already has an Entry in this Game Jam:
+- **2b.** The Team already has an Entry in this Game Jam, and it is not withdrawn:
   System shows the existing Entry, and the new Entry details will replace the old ones. The use case continues at step 3.
+- **2c.** The Entry of the Team in this Game Jam is withdrawn:
+  System informs the Participant that the Team cannot submit another Entry. The use case ends.
 - **3a.** Participant cancels the submission:
   System discards the entered details. The use case ends.
 - **4a.** Some Entry details are missing, or the link does not lead to itch.io:
