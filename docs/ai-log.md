@@ -31,4 +31,11 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | In the state machine: the guards about the Deadline on `update` and `withdraw`, which I had forgotten; the guard "videogame is validated" on `accept`; Withdrawn × publishResults is "ignore" (finding F2). In the sequence diagram: it starts when the form is already filled in, because my first version had `POST /entries` twice; the Entry is now saved in the Database before the answer 201. Extension 2c in Lab 1 and the business rules BR-12 to BR-16. |
 | **What I rejected, and why** | Claude suggested letting the Organizer change a decision (Accepted ↔ Rejected) until the results are published. I did not add it, to keep the life cycle simple: the decision is final, and before the Deadline the Team can update the Entry (finding F1). Claude also suggested removing the transition Rejected → Withdrawn; I kept it, so that a Team can withdraw its Entry from any state before the Deadline, except the final ones. |
 
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+## Lab 4 — 01.01.2027
+
+| | |
+|---|---|
+| **Tool** | Claude (Claude Code in VS Code) |
+| **What I asked** | Before the draft: to explain what the C4 model and an ADR are for, and the syntax of Structurizr DSL. Claude suggested Python and SQLite for the code of Lab 5, and the case "itch.io does not answer" as the topic of the ADR, with questions to answer in it. I wrote `workspace.dsl`, the table of containers and the ADR myself, and asked for a review of each. |
+| **What I accepted** | In the model: descriptions about my system instead of the template ones. In the ADR: the limit of 5 seconds, a better reason against a background check, the cost of a rejection after the Deadline, and links to the places in Labs 1–3 where the decision is visible. |
+| **What I rejected, and why** | Claude suggested adding the waiting time of up to 5 seconds to the consequences as a cost. I did not add it: itch.io can answer that slowly even when it works, for example under a high load, so the wait is not a price of this decision. |
