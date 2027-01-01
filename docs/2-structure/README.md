@@ -148,8 +148,9 @@ erDiagram
 | `Rating "0..*" -- "1" Entry` | `ratings.entry_id` FK | one-to-many: the foreign key is on the "many" side |
 | enumeration `EntryStatus` | column `entries.status` | an enumeration becomes a column with a fixed set of allowed values |
 
-**A rule the ERD cannot express — and where it will be enforced:**
+**Rules the ERD cannot express — and where they will be enforced:**
 
 - _Two teams in the same Game Jam cannot contain the same participant._ Enforced in the API code.
 - _A Captain of a team must be included as member of this team._ Enforced in the API code.
-- _A Participant rates an Entry at most once._ Enforced in the database by a unique constraint on (`participant_id`, `entry_id`) in `ratings`.
+
+One more rule needs a key that the ERD does not show: _A Participant rates an Entry at most once._ Enforced in the database by a unique constraint on (`participant_id`, `entry_id`) in `ratings`.

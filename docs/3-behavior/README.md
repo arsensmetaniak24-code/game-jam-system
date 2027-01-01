@@ -25,9 +25,9 @@ sequenceDiagram
         API->>itch: check the videogame
         alt the videogame does not exist or is not public (5b)
             itch-->>API: not found
-            API-->>Web: 422 Unprocessable Entity, the Videogame does not exist
-            Web-->>P: informs the Participant that the Videogame was not found on itch.io
-        else itch.io does not answer (5a)
+            API-->>Web: 422 Unprocessable Entity, the videogame does not exist
+            Web-->>P: informs the Participant that the videogame was not found on itch.io
+        else itch.io does not answer within 5 seconds (5a)
             API->>DB: insert or update the Entry (Submitted, needsManualCheck)
             DB-->>API: saved
             API-->>Web: 201 Created, with the Entry
@@ -57,7 +57,7 @@ How it follows the use case:
 | extension 4b: The deadline has passed | `409 Conflict, deadline has passed`, `informs the Participant that the submissions are closed` |
 | step 5: System checks through itch.io that the videogame from the Entry details exists and is publicly accessible | `check the videogame`, `found` |
 | extension 5a: itch.io does not answer. | `insert or update the Entry (Submitted, needsManualCheck)` |
-| extension 5b: itch.io answers that the videogame does not exist or is not publicly accessible | `not found`, `422 Unprocessable Entity, the Videogame does not exist`, `informs the Participant that the Videogame was not found on itch.io` |
+| extension 5b: itch.io answers that the videogame does not exist or is not publicly accessible | `not found`, `422 Unprocessable Entity, the videogame does not exist`, `informs the Participant that the videogame was not found on itch.io` |
 | step 6: System stores the Entry with the status "Submitted" and the submission time, and makes it available to the Organizer. | `insert or update the Entry (Submitted)`, `saved` |
 | step 7: System confirms the submission to the Participant. | `201 Created, with the Entry`, `informs the Participant that the Entry is submitted` |
 
@@ -86,7 +86,7 @@ The states are the values of the enumeration in the [class diagram](../2-structu
 
 - **videogame is validated**: itch.io confirmed the videogame, or the Organizer checked it manually, so `needsManualCheck` is not set.
 - **all Entries of the Game Jam are reviewed**: no Entry of this Game Jam is in the state Submitted.
-- **Rejected** can be the end of the life cycle: the Team may not update the Entry before the Deadline.
+- **Rejected** can be the end of the life cycle: the Team might not update the Entry before the Deadline.
 
 ## State-event table
 

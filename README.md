@@ -45,5 +45,3 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 | BR-14 | _Only **Accepted** Entries can be ranked_ |
 | BR-15 | _An Entry can be withdrawn only before the Deadline. A withdrawn Entry cannot be updated or submitted again_ |
 | BR-16 | _Only **Accepted** Entries can be rated, and only after the Deadline_ |
-
-<!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
