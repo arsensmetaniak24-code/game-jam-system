@@ -1,22 +1,21 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Game Jam System" "Publish Game Jams, submit Entries and rate them." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        organizer = person "Organizer" "Create, conduct and finish Game Jams; accept or reject the submitted Entries"
+        participant = person "Participant" "Take part in a Game Jam: submit the Entry of their Team and rate the Entries of other Teams"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        yourSystem = softwareSystem "Game Jam System" "Small system for publishing and conducting Game Jams: competitions for indie game-developers." {
+            webApp = container "Web App" "Web site for Organizers and Participants with which they can access the System" "HTML, JavaScript" "Browser"
+            api = container "API" "Ensures that all the business rules are not violated (deadlines, publishing, submissions, Videogame validation). Manages the life cycle of Entry." "Python"
+            database = container "Database" "Stores data about Organizers and Participants, Game Jams, Teams, Entries, Ratings etc" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
-
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        itchIo = softwareSystem "itch.io" "Hosts the videogames that Teams submit" "External"
+        organizer -> webApp "Creates Game Jams, validates Entries, publishes results with"
+        participant -> webApp "Takes part in Game Jams, submits Entries and rates other Teams' Entries with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> itchIo "Checks if the Videogame really exists through" "HTTPS"
     }
 
     views {

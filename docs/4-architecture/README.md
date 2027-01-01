@@ -13,22 +13,27 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| **Web App** | `HTML`, `JavaScript` | _Web site for Organizers and Participants with which they can access the System. No business rules._ |
+| **API** | `Python` | _Ensures that all the business rules are not violated (deadlines, publishing, submissions, Videogame validation). Manages the life cycle of Entry._ |
+| **Database** | `SQLite` | _Stores data about Organizers and Participants, Game Jams, Teams, Entries, Ratings etc_ |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Entries are saved even when itch.io does not answer
 
-**Status:** accepted
+**Status:** `accepted`
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.** The Team submits their Entry but itch.io is not accessible so the System cannot check if the Videogame is really present. Itch.io is an external API that can be unaccessible for multiple unsolvable for us reasons. The worst scenario: the Team submits their Entry 5 minutes before the deadline and the itch.io does not respond. If the System just rejects the submission, the Team can't make it to the ranking stage even though their Entry is valid. 
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+Represented as [extension 5a to step 5 in Lab 1](../1-requirements/README.md), [`needs_manual_check` field in ERD in Lab 2](../2-structure/README.md), [`videogame is validated` in Lab 3](../3-behavior/README.md).
+
+**Decision.** The API waits for itch.io for at most 5 seconds. If no response, then the API stores the Entry with `Submitted` status and **with `needsManualCheck` flag toggled on**. The Videogame accessibility is checked by Organizer of the Game Jam later.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- ✓ The System is capable of storing the data when the external system is not accessible;
+- ✗ More manual work for Organizer;
+- ✗ If the Videogame was rejected after deadline manually, the Team cannot update their Entry. 
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.** 
+
+1. Reject the Entry submission. **Why not:** the Team has a risk of auto-losing even though the Entry is valid.
+2. Retry validation later. **Why not:** the System needs a background task that would manage waiting. Itch.io can become accessible too late (deadline passed, ranking stage ended etc).
